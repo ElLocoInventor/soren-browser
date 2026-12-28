@@ -9,7 +9,7 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
 body{background:#05030d;color:white;overflow:hidden}
-.app{position:fixed;inset:0;max-width:560px;margin:auto;background:url('fondo.jpg') center/100% 100% no-repeat}
+.app{position:fixed;inset:0;max-width:560px;margin:auto;background:url('WA_1798440643624.jpg') center/100% 100% no-repeat}
 .zona{position:absolute;display:block;background:transparent;border:0;cursor:pointer}
 .zona:active{background:#ffffff22;border-radius:24px}
 form{position:absolute;left:5%;top:43.2%;width:90%;height:7.2%;display:flex}
@@ -52,7 +52,6 @@ form button{width:17%;background:transparent;border:0;cursor:pointer}
 <button class="zona fav2" onclick="show('favs')" aria-label="Favoritos"></button>
 <button class="zona mas2" onclick="show('menu')" aria-label="Más"></button>
 </div>
-
 <div id="menu" class="screen">
 <h1>Más</h1>
 <a href="https://www.tiktok.com">🎵 TikTok</a>
@@ -63,7 +62,6 @@ form button{width:17%;background:transparent;border:0;cursor:pointer}
 <a href="https://discord.com">💬 Discord</a>
 <button onclick="hide('menu')">Volver</button>
 </div>
-
 <div id="favs" class="screen">
 <h1>Favoritos</h1>
 <a href="https://www.youtube.com">▶️ YouTube</a>
@@ -72,13 +70,11 @@ form button{width:17%;background:transparent;border:0;cursor:pointer}
 <a href="https://www.instagram.com">📸 Instagram</a>
 <button onclick="hide('favs')">Volver</button>
 </div>
-
 <div id="hist" class="screen">
 <h1>Historial</h1>
 <div id="lista"></div>
 <button onclick="hide('hist')">Volver</button>
 </div>
-
 <div id="creator" class="screen">
 <h2>✦ CREADOR RECONOCIDO ✦</h2>
 <h1>Vergil</h1>
@@ -86,14 +82,12 @@ form button{width:17%;background:transparent;border:0;cursor:pointer}
 <p>Gracias por crearme, creador Vergil, y por darle a la comunidad un gran navegador que competirá con Chrome, Edge, Opera, Firefox y con todos los navegadores.<br><br>Discord: <b>inksoulles_10424</b></p>
 <button onclick="hide('creator')">Volver</button>
 </div>
-
 <div id="blocked" class="screen">
 <h2>🛡️ SOREN TE PROTEGE</h2>
 <h1>Bloqueado</h1>
 <p>Soren bloqueó ese contenido.<br>Este es un navegador limpio, sin contenido +18.</p>
 <button onclick="hide('blocked')">Volver</button>
 </div>
-
 <script>
 function show(id){document.getElementById(id).style.display='block'}
 function hide(id){document.getElementById(id).style.display='none'}
