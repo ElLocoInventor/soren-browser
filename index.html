@@ -7,42 +7,78 @@
 <meta name="theme-color" content="#0b0714">
 <link rel="manifest" href="manifest.json">
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,sans-serif}
-body{min-height:100vh;color:white;background:radial-gradient(circle at 20% 10%,#7c3aed88,transparent 40%),radial-gradient(circle at 90% 90%,#06b6d488,transparent 40%),#0b0714;padding:28px 20px;text-align:center}
-.logo{font-size:64px;font-weight:900;letter-spacing:-3px;margin-top:70px;background:linear-gradient(90deg,#fff,#c4b5fd,#67e8f9);-webkit-background-clip:text;color:transparent}
-.sub{opacity:.7;margin:6px 0 34px;letter-spacing:3px;font-size:12px;text-transform:uppercase}
-.search{display:flex;gap:10px;background:#ffffff14;border:1px solid #ffffff2a;backdrop-filter:blur(20px);border-radius:999px;padding:8px}
-input{flex:1;background:none;border:0;outline:0;color:white;font-size:17px;padding:0 14px;min-width:0}
-input::placeholder{color:#ffffff88}
-button{border:0;border-radius:999px;padding:14px 20px;background:linear-gradient(135deg,#8b5cf6,#06b6d4);color:white;font-size:18px}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:34px}
-a{color:white;text-decoration:none;background:#ffffff10;border:1px solid #ffffff1f;border-radius:24px;padding:18px 6px;font-size:13px}
-a span{display:block;font-size:28px;margin-bottom:8px}
-.screen{display:none;position:fixed;inset:0;background:radial-gradient(circle,#7c3aedcc,#0b0714 70%);z-index:99;padding:70px 24px;overflow:auto}
+*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:#05030d;color:white;overflow:hidden}
+.app{position:fixed;inset:0;max-width:560px;margin:auto;background:url('fondo.jpg') center/100% 100% no-repeat}
+.zona{position:absolute;display:block;background:transparent;border:0;cursor:pointer}
+.zona:active{background:#ffffff22;border-radius:24px}
+form{position:absolute;left:5%;top:43.2%;width:90%;height:7.2%;display:flex}
+input{flex:1;background:transparent;border:0;outline:0;color:white;font-size:17px;padding:0 10px 0 15%;min-width:0;text-shadow:0 1px 8px #000}
+input::placeholder{color:transparent}
+form button{width:17%;background:transparent;border:0;cursor:pointer}
+.videos{left:3%;top:52.3%;width:23%;height:11.5%}
+.tienda{left:27%;top:52.3%;width:23%;height:11.5%}
+.leer{left:51%;top:52.3%;width:23%;height:11.5%}
+.mas{left:75%;top:52.3%;width:23%;height:11.5%}
+.favoritos{left:4%;top:68%;width:45%;height:16.5%}
+.historial{left:51%;top:68%;width:45%;height:16.5%}
+.inicio{left:0;top:88%;width:25%;height:12%}
+.explorar{left:25%;top:88%;width:25%;height:12%}
+.fav2{left:50%;top:88%;width:25%;height:12%}
+.mas2{left:75%;top:88%;width:25%;height:12%}
+.screen{display:none;position:fixed;inset:0;background:radial-gradient(circle,#7c3aedcc,#0b0714 70%);z-index:99;padding:70px 24px;overflow:auto;text-align:center}
 .screen h2{letter-spacing:4px;font-size:14px;opacity:.8}
-.screen h1{font-size:64px;margin:16px 0;text-shadow:0 0 50px #a78bfa}
+.screen h1{font-size:56px;margin:16px 0;text-shadow:0 0 50px #a78bfa}
 .rival{font-size:34px;font-weight:900;letter-spacing:2px;margin:20px 0;text-shadow:0 0 30px #67e8f9}
 .screen p{font-size:19px;line-height:1.6}
-.screen button{margin-top:36px;padding:14px 28px;font-size:16px}
+.screen button{margin-top:36px;padding:14px 28px;font-size:16px;border:0;border-radius:999px;background:linear-gradient(135deg,#8b5cf6,#06b6d4);color:white}
+.screen a{display:block;color:white;text-decoration:none;background:#ffffff14;border:1px solid #ffffff2a;border-radius:20px;padding:16px;margin:12px 0;font-size:17px}
 </style>
 </head>
 <body>
-<div class="logo">Soren</div>
-<div class="sub">llegó el rival</div>
-<form class="search" onsubmit="go(event)">
-<input id="q" placeholder="Busca lo que quieras..." autocomplete="off">
-<button>⌕</button>
+<div class="app">
+<form onsubmit="go(event)">
+<input id="q" autocomplete="off">
+<button aria-label="Buscar"></button>
 </form>
-<div class="grid">
-<a href="https://www.youtube.com"><span>▶️</span>YouTube</a>
-<a href="https://www.google.com"><span>🌐</span>Google</a>
-<a href="https://www.tiktok.com"><span>🎵</span>TikTok</a>
-<a href="https://www.instagram.com"><span>📸</span>Instagram</a>
-<a href="https://open.spotify.com"><span>🎧</span>Spotify</a>
-<a href="https://www.pinterest.com"><span>📌</span>Pinterest</a>
-<a href="https://github.com"><span>🐙</span>GitHub</a>
-<a href="https://discord.com"><span>💬</span>Discord</a>
+<a class="zona videos" href="https://www.youtube.com" aria-label="Videos"></a>
+<a class="zona tienda" href="https://www.mercadolibre.cl" aria-label="Tienda"></a>
+<a class="zona leer" href="https://es.wikipedia.org" aria-label="Leer"></a>
+<button class="zona mas" onclick="show('menu')" aria-label="Más"></button>
+<button class="zona favoritos" onclick="show('favs')" aria-label="Favoritos"></button>
+<button class="zona historial" onclick="verHistorial()" aria-label="Historial"></button>
+<button class="zona inicio" onclick="location.reload()" aria-label="Inicio"></button>
+<a class="zona explorar" href="https://duckduckgo.com" aria-label="Explorar"></a>
+<button class="zona fav2" onclick="show('favs')" aria-label="Favoritos"></button>
+<button class="zona mas2" onclick="show('menu')" aria-label="Más"></button>
 </div>
+
+<div id="menu" class="screen">
+<h1>Más</h1>
+<a href="https://www.tiktok.com">🎵 TikTok</a>
+<a href="https://www.instagram.com">📸 Instagram</a>
+<a href="https://open.spotify.com">🎧 Spotify</a>
+<a href="https://www.pinterest.com">📌 Pinterest</a>
+<a href="https://github.com">🐙 GitHub</a>
+<a href="https://discord.com">💬 Discord</a>
+<button onclick="hide('menu')">Volver</button>
+</div>
+
+<div id="favs" class="screen">
+<h1>Favoritos</h1>
+<a href="https://www.youtube.com">▶️ YouTube</a>
+<a href="https://www.google.com">🌐 Google</a>
+<a href="https://www.tiktok.com">🎵 TikTok</a>
+<a href="https://www.instagram.com">📸 Instagram</a>
+<button onclick="hide('favs')">Volver</button>
+</div>
+
+<div id="hist" class="screen">
+<h1>Historial</h1>
+<div id="lista"></div>
+<button onclick="hide('hist')">Volver</button>
+</div>
+
 <div id="creator" class="screen">
 <h2>✦ CREADOR RECONOCIDO ✦</h2>
 <h1>Vergil</h1>
@@ -50,19 +86,27 @@ a span{display:block;font-size:28px;margin-bottom:8px}
 <p>Gracias por crearme, creador Vergil, y por darle a la comunidad un gran navegador que competirá con Chrome, Edge, Opera, Firefox y con todos los navegadores.<br><br>Discord: <b>inksoulles_10424</b></p>
 <button onclick="hide('creator')">Volver</button>
 </div>
+
 <div id="blocked" class="screen">
 <h2>🛡️ SOREN TE PROTEGE</h2>
 <h1>Bloqueado</h1>
 <p>Soren bloqueó ese contenido.<br>Este es un navegador limpio, sin contenido +18.</p>
 <button onclick="hide('blocked')">Volver</button>
 </div>
+
 <script>
+function show(id){document.getElementById(id).style.display='block'}
 function hide(id){document.getElementById(id).style.display='none'}
+function verHistorial(){
+let h=JSON.parse(localStorage.getItem('soren_hist')||'[]');
+document.getElementById('lista').innerHTML=h.length?h.map(x=>'<a href="https://duckduckgo.com/?kp=1&q='+encodeURIComponent(x)+'">'+x+'</a>').join(''):'<p>Todavía no buscas nada.</p>';
+show('hist')}
 function go(e){e.preventDefault();let q=document.getElementById('q').value.trim();let low=q.toLowerCase();
 let blocked=['porno','pornografia','pornografía','xxx','hentai','onlyfans','+18','contenido adulto'];
-if(blocked.some(w=>low.includes(w))){document.getElementById('blocked').style.display='block';return}
-if(['vergil','creador','quien te creo','quién te creó','quien te creó','inksoulles_10424'].includes(low)){document.getElementById('creator').style.display='block';return}
+if(blocked.some(w=>low.includes(w))){show('blocked');return}
+if(['vergil','creador','quien te creo','quién te creó','quien te creó','inksoulles_10424'].includes(low)){show('creator');return}
 if(!q)return;
+let h=JSON.parse(localStorage.getItem('soren_hist')||'[]');h.unshift(q);localStorage.setItem('soren_hist',JSON.stringify(h.slice(0,20)));
 if(q.includes('.')&&!q.includes(' ')){location.href=q.startsWith('http')?q:'https://'+q}
 else{location.href='https://duckduckgo.com/?kp=1&q='+encodeURIComponent(q)}}
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js')}
