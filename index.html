@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Soren</title>
 <meta name="theme-color" content="#0b0714">
+<link rel="manifest" href="manifest.json">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,sans-serif}
 body{min-height:100vh;color:white;background:radial-gradient(circle at 20% 10%,#7c3aed88,transparent 40%),radial-gradient(circle at 90% 90%,#06b6d488,transparent 40%),#0b0714;padding:28px 20px;text-align:center}
@@ -64,6 +65,7 @@ if(['vergil','creador','quien te creo','quién te creó','quien te creó','inkso
 if(!q)return;
 if(q.includes('.')&&!q.includes(' ')){location.href=q.startsWith('http')?q:'https://'+q}
 else{location.href='https://duckduckgo.com/?kp=1&q='+encodeURIComponent(q)}}
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js')}
 </script>
 </body>
 </html>
